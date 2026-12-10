@@ -2,6 +2,9 @@
 
 **Forge the engineer who ships.** An offline-first, gamified AI-engineering academy: short lessons, practice that grades itself, terminal labs, checkpoint bosses, and a project ladder that ends in shipped artifacts.
 
+[![verify](https://github.com/WinterWizad/ai-forge/actions/workflows/verify.yml/badge.svg)](https://github.com/WinterWizad/ai-forge/actions/workflows/verify.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 [Live demo](https://winterwizad.github.io/ai-forge/) · [Android alpha](https://github.com/WinterWizad/ai-forge/releases) · [Docs](docs/README.md) · [Architecture](ai-forge-tech/01-architecture.md)
 
 ![AI Forge social preview](docs/social-preview.png)
