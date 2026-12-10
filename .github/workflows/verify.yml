@@ -1,0 +1,47 @@
+name: verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Tests
+        run: npm test
+
+      - name: Validate content
+        run: npm run validate:content
+
+      - name: Accessibility audit
+        run: npm run audit:a11y
+
+      - name: Secrets audit (source)
+        run: npm run audit:secrets
+
+      - name: Build + static export
+        run: npm run build
+
+      - name: Secrets audit (export)
+        run: npm run audit:secrets
+
+      - name: Bundle budget
+        run: npm run audit:budget
