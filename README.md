@@ -21,6 +21,8 @@ The product is also a deliberate engineering exercise: typed content, a custom v
 | --- | --- | --- |
 | ![Today screen](docs/screenshots/01-today.png) | ![Forge map](docs/screenshots/02-forge-map.png) | ![Track view](docs/screenshots/03-track.png) |
 
+![Tour: Today, the forge map, then into a lesson](docs/screenshots/06-tour.gif)
+
 ## At a glance
 
 | | |
