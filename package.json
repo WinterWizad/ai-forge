@@ -1,0 +1,50 @@
+{
+  "name": "ai-forge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AI Forge - gamified, offline-first, multi-track AI-engineering academy.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "preview": "npx --yes serve out -l 3000",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"src/**/*.test.ts\"",
+    "validate:content": "node --input-type=module -e \"import { assertContentValid } from './src/content/schema/validator.ts'; import { catalog } from './src/content/index.ts'; assertContentValid(catalog); console.log('content valid:', catalog.contentVersion, '|', catalog.modules.length, 'modules');\"",
+    "audit:a11y": "node scripts/a11y-audit.mjs",
+    "audit:secrets": "node scripts/scan-secrets.mjs",
+    "audit:budget": "node scripts/check-bundle-budget.mjs",
+    "verify": "npm run lint && npm run typecheck && npm test && npm run validate:content && npm run audit:a11y && npm run audit:secrets && npm run build",
+    "mobile": "npm run build && cap sync",
+    "mobile:android": "npm run mobile && cd android && gradlew.bat assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.5.2",
+    "@capacitor/app": "^8.0.0",
+    "@capacitor/core": "^8.5.2",
+    "@capacitor/keyboard": "^8.0.0",
+    "@capacitor/local-notifications": "^8.0.0",
+    "@capacitor/preferences": "^8.0.0",
+    "@capacitor/splash-screen": "^8.0.0",
+    "lottie-react": "^3.1.2",
+    "lucide-react": "^1.47.0",
+    "next": "^16.3.5",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "recharts": "^3.10.1",
+    "zustand": "^5.0.15"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0",
+    "@eslint/eslintrc": "^3.3.1",
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "^16.3.5",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^5.9.0"
+  }
+}

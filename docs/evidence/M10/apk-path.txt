@@ -1,0 +1,4 @@
+output/ai-forge-v1.0-debug.apk
+sha256:741E4E2A8AA470F235E0CC6D4044616D4FF7A198D8C24D347A5A7B9CEAD04D7D
+bytes:6696674
+device:POCO 22071219CG (Android 14) — installed + golden path smoked 2026-09-24

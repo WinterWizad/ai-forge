@@ -1,0 +1,28 @@
+# M9 — bundle facts
+
+## Live audit output (this session)
+
+```
+bundle audit: 26 chunks · total gz 473.5 KB · largest gz 122.4 KB
+  122.4 KB  gz  2s9rw_vzp2cc0.js
+  102.9 KB  gz  28nzzv4rfkg1x.js
+   69.9 KB  gz  27t_qfc-3_lzs.js
+   46.1 KB  gz  2foqqp6c19j5x.js
+   38.7 KB  gz  0cz1d0mv5g_q7.js
+    9.0 KB  gz  3j3mk4kjsbr_l.js
+bundle audit: within budget (122.4 KB ≤ 300.0 KB · 473.5 KB ≤ 700.0 KB)
+```
+
+## Budget contract (`scripts/check-bundle-budget.mjs`)
+
+- LARGEST_GZ_BUDGET = 300 KB · TOTAL_GZ_BUDGET = 700 KB · warn at 85% of either.
+- Fails the process on any breach → wired into CI after `next build`.
+
+## What made it slim
+
+1. Removed duplicated `useQuestSweep(hydrated)` call in `App.tsx`.
+2. `QUESTS` now imports from `@/content/quests` (dropped the 7-track content barrel from the
+   main entry).
+3. All 12 route screens converted to `next/dynamic` lazy loaders (`ssr:false`).
+
+Prior state (pre-split): largest chunk ~162 KB gz, total ~446 KB gz → largest now 122.4 KB.

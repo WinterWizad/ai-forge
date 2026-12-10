@@ -1,0 +1,38 @@
+# M9 — bundle & security facts
+
+## Bundle (static export)
+
+- Chunks: **26** · total gz **473.5 KB** · largest gz **122.4 KB**
+- Budgets: largest ≤ 300 KB gz (pass), total ≤ 700 KB gz (pass), warn @85%
+- Largest chunk: `2s9rw_vzp2cc0.js` 122.4 KB gz
+- What caused the split: all 12 screens are `next/dynamic` lazy chunks (`ssr:false`); `QUESTS`
+  imports from `@/content/quests` instead of the track barrel; the duplicate
+  `useQuestSweep(hydrated)` call was removed (idempotency retained).
+
+## Security posture
+
+- **Exactly one module may open a network connection**: `src/lib/llm/cloudGeminiProvider.ts`
+  (enforced by SEC-006 AST/verb test scanning all of `src/` for `fetch`/`XMLHttpRequest`/
+  `WebSocket`/`sendBeacon`).
+- **Core isolation**: `lib/domain`, `lib/state`, `lib/storage` and `content/*` (besides
+  `prompts.ts`) never import `@/lib/llm` (enforced by test). UI may opt in.
+- **BYOK key handling**: stored in `ai_forge:gemini` (localStorage) only; never logged
+  (no console), never bundled (`GEMINI_API_KEY` is non-`NEXT_PUBLIC`), never exported; source
+  and exported-bundle secret scans are clean.
+- **Scrub-before-send**: emails, phones, API/OpenAI/Slack/Groq/GitHub keys and long number
+  sequences are masked before any prompt is built for the wire; verified by test.
+- **Region gate**: `Europe/*` zones + GB/CH/LI/IS codes are restricted (Google paid-services
+  rule) → provider reports unavailable, zero outbound, UI shows the note.
+- **Guardrails**: 10 s timeout + AbortController, per-UTC-day budget (default 30 calls),
+  LRU cache (24), JSON-schema validation of every response, deterministic local fallback.
+- **Only capabilities**: `llm-04` (explain my mistake) and `llm-11` (rubric draft reading),
+  versioned `2026.09.23`. Unknown capability id → build-time validation catches it.
+- **UI**: opt-in toggle gated on key + 18+ & own-account acknowledgement; "AI-assist · may be
+  wrong" labels; full reset removes the key; Settings copy: "AI Forge works fully without this
+  key."
+
+## CI
+
+`.github/workflows/verify.yml` (ubuntu · node 22): npm ci → typecheck → lint → test →
+validate:content → audit:a11y → audit:secrets (source) → build → audit:secrets (export) →
+audit:budget. Branch: `main`.

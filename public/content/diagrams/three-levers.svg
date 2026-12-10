@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">The three levers: steering, measuring, governing</title>
+  <desc id="desc">Steering shapes what the model attempts, measuring scores how good the output is, governing decides what the model is allowed to do under failure.</desc>
+  <style>
+    :root { --ink:#171717; --dim:#737373; --line:#d4d4d4; --soft:#e5e5e5; --accent:#ff5229; --on:#fff; }
+    @media (prefers-color-scheme: dark) {
+      :root { --ink:#f5f5f2; --dim:#8a8a85; --line:#3d3d3a; --soft:#2e2e2c; --accent:#ff6b47; --on:#0e0e0d; }
+    }
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .t { fill: var(--ink); }
+    .d { fill: var(--dim); }
+    .box { fill: none; stroke: var(--line); }
+    .f { fill: var(--soft); stroke: var(--line); }
+    .a { fill: var(--accent); }
+    .afill { fill: var(--accent); stroke: var(--accent); }
+    .lbl { fill: var(--on); }
+  </style>
+
+  <text x="60" y="70" font-size="22" font-weight="700" class="t">UNPREDICTABLE MODEL</text>
+  <text x="60" y="94" font-size="16" class="d">you can’t fix it, but you can hold it in a box</text>
+
+  <rect x="60" y="120" width="220" height="120" rx="8" class="f"/>
+  <text x="170" y="165" text-anchor="middle" font-size="18" font-weight="700" class="t">STEERING</text>
+  <text x="170" y="192" text-anchor="middle" font-size="14" class="d">prompts, schemas, tools</text>
+  <text x="170" y="216" text-anchor="middle" font-size="14" class="d">shape what it attempts</text>
+
+  <rect x="300" y="120" width="220" height="120" rx="8" class="f"/>
+  <text x="410" y="165" text-anchor="middle" font-size="18" font-weight="700" class="t">MEASURING</text>
+  <text x="410" y="192" text-anchor="middle" font-size="14" class="d">evals, golden sets</text>
+  <text x="410" y="216" text-anchor="middle" font-size="14" class="d">numeric checks</text>
+
+  <rect x="540" y="120" width="220" height="120" rx="8" class="f"/>
+  <text x="650" y="165" text-anchor="middle" font-size="18" font-weight="700" class="t">GOVERNING</text>
+  <text x="650" y="192" text-anchor="middle" font-size="14" class="d">permissions, budgets</text>
+  <text x="650" y="216" text-anchor="middle" font-size="14" class="d">fail-closed gates</text>
+
+  <circle cx="170" cy="180" r="66" fill="none" stroke="var(--accent)" stroke-width="3"/>
+  <circle cx="410" cy="180" r="66" fill="none" stroke="var(--accent)" stroke-width="3"/>
+  <circle cx="650" cy="180" r="66" fill="none" stroke="var(--accent)" stroke-width="3"/>
+
+  <text x="60" y="320" font-size="18" font-weight="700" class="a">HOLD IT IN A BOX</text>
+  <rect x="60" y="340" width="700" height="150" rx="8" class="box"/>
+  <text x="90" y="385" font-size="16" class="t">model output arrives as unverified by default.</text>
+  <text x="90" y="415" font-size="16" class="t">the loop: steer → measure → govern → ship.</text>
+  <text x="90" y="455" font-size="14" class="d">a prompt file · an eval suite · a permission table — not vibes.</text>
+</svg>

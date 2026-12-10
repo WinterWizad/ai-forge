@@ -1,0 +1,29 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+
+# Next.js / Node
+node_modules/
+.next/
+out/
+dist/
+dist-test/
+
+# Release artifacts (attach to GitHub Releases, do not commit)
+output/
+outputs/
+
+# Capacitor native builds
+android/app/build/
+android/.gradle/
+ios/App/Pods/
+ios/App/build/
+
+# TypeScript build info
+*.tsbuildinfo
+
+# OS / editors
+.DS_Store
+Thumbs.db
+*.log
